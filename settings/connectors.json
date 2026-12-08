@@ -1,0 +1,182 @@
+{
+  "about": "The id of each claude.ai connector the harness names, per account (decision 0009; per account since 2026-11-28). 'id' is the connector's id on the 'home' account, 'accounts' its id on each other account; the desktop app names a connector's tools mcp__<id>__<tool>, the CLI mcp__<cli>__<tool>. 'former' holds ids it had before; 'allow' the tool patterns settings allow in every form; 'ask_writes' makes the gate ask before every call that isn't a read. 'local' are servers on this Mac with one fixed name. 'projects' lists, per brand row in brands.md, the claude.ai connectors (by their name in the app) a job of that brand may switch on; every other connector stays off (decision 0034). Change it with settings/connectors.py refresh, then write, signed in with the account that changed.",
+  "checked": "2026-12-04",
+  "home": "ph-id-04",
+  "accounts": {
+    "ph-id-04": {
+      "label": "company account (Brand A, Brand B)"
+    },
+    "ph-id-02": {
+      "label": "Client's account (a first client)"
+    },
+    "ph-id-16": {
+      "label": "account the desktop app ran on 2026-12-04 (a reel job); worker lines written, allow rules left to the user"
+    }
+  },
+  "connectors": {
+    "Magnific": {
+      "app": "Magnific",
+      "cli": "claude_ai_Magnific",
+      "id": "ph-id-12",
+      "former": [
+        "ph-id-03"
+      ],
+      "allow": [
+        "*"
+      ],
+      "accounts": {
+        "ph-id-16": "ph-id-36"
+      }
+    },
+    "Higgsfield": {
+      "app": "Higgsfield",
+      "cli": "claude_ai_Higgsfield",
+      "id": "ph-id-07",
+      "former": [],
+      "allow": [
+        "*"
+      ],
+      "accounts": {
+        "ph-id-16": "ph-id-30"
+      }
+    },
+    "ElevenLabs": {
+      "app": "ElevenLabs",
+      "cli": "claude_ai_ElevenLabs",
+      "id": "ph-id-28",
+      "accounts": {
+        "ph-id-02": "ph-id-21"
+      },
+      "former": [
+        "ph-id-27",
+        "ph-id-35",
+        "ph-id-18",
+        "ph-id-20"
+      ],
+      "allow": [
+        "creative_*"
+      ]
+    },
+    "cloud drive": {
+      "app": "cloud drive MCP",
+      "cli": "claude_ai_cloud drive_MCP",
+      "id": "ph-id-14",
+      "former": []
+    },
+    "Google Drive": {
+      "app": "Google Drive",
+      "cli": "claude_ai_Google_Drive",
+      "id": "ph-id-26",
+      "accounts": {
+        "ph-id-02": "ph-id-29",
+        "ph-id-16": "ph-id-17"
+      },
+      "former": []
+    },
+    "Notion": {
+      "app": "Notion",
+      "cli": "claude_ai_Notion",
+      "id": "ph-id-15",
+      "accounts": {
+        "ph-id-02": "ph-id-10",
+        "ph-id-16": "ph-id-13"
+      },
+      "former": []
+    },
+    "Claude Docs": {
+      "app": "Claude Docs",
+      "cli": "claude_ai_Claude_Docs",
+      "id": "ph-id-09",
+      "accounts": {
+        "ph-id-02": "ph-id-09",
+        "ph-id-16": "ph-id-09"
+      },
+      "former": []
+    },
+    "Influee": {
+      "app": "Influee",
+      "cli": "claude_ai_Influee",
+      "id": "ph-id-38",
+      "former": []
+    },
+    "Figma": {
+      "app": "Figma",
+      "cli": "claude_ai_Figma",
+      "id": "ph-id-25",
+      "accounts": {
+        "ph-id-02": "ph-id-32",
+        "ph-id-16": "ph-id-37"
+      },
+      "former": [
+        "ph-id-19"
+      ]
+    },
+    "Netlify": {
+      "app": "Netlify",
+      "cli": "claude_ai_Netlify",
+      "id": "ph-id-33",
+      "former": []
+    },
+    "Epidemic Sound": {
+      "app": "Epidemic Sound",
+      "cli": "claude_ai_Epidemic_Sound",
+      "id": "ph-id-06",
+      "former": []
+    },
+    "Klaviyo": {
+      "app": "Klaviyo",
+      "cli": "claude_ai_Klaviyo",
+      "accounts": {
+        "ph-id-02": "ph-id-24",
+        "ph-id-16": "ph-id-23"
+      },
+      "former": [],
+      "ask_writes": true
+    }
+  },
+  "local": {
+    "Paper": {
+      "server": "Paper",
+      "list": [
+        "~/.paper/bin/paper",
+        "mcp"
+      ]
+    },
+    "Figma desktop": {
+      "server": "Figma"
+    },
+    "Google Ads": {
+      "server": "google-ads",
+      "ask_writes": true
+    }
+  },
+  "projects": {
+    "Brand B": [
+      "Magnific",
+      "Higgsfield",
+      "ElevenLabs",
+      "Figma",
+      "cloud drive",
+      "Google Drive",
+      "Notion",
+      "Claude Docs",
+      "Influee",
+      "Meta Ads",
+      "Klaviyo"
+    ],
+    "Brand A®": [
+      "Magnific",
+      "Higgsfield",
+      "ElevenLabs",
+      "Figma",
+      "cloud drive",
+      "Google Drive",
+      "Notion",
+      "Claude Docs",
+      "Influee",
+      "Epidemic Sound",
+      "Meta Ads",
+      "Klaviyo"
+    ]
+  }
+}

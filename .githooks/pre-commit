@@ -1,0 +1,4 @@
+#!/bin/sh
+# Runs the harness gate before every commit. install.sh turns it on (git config core.hooksPath .githooks).
+# Tests run only when code changed; on main, staged locked files need the user's approval (harness.py).
+exec python3 "$(git rev-parse --show-toplevel)/check.py" --staged

@@ -1,0 +1,251 @@
+{
+  "about": "Every cap check.py holds, each with the date it was set and why (decision 0016). Locked: a cap rises only with the user's yes through harness.py approve. When a cap goes down, change its set date and reason with it.",
+  "skill": {
+    "cap": 15000,
+    "unit": "characters of SKILL.md",
+    "set": "2026-11-27",
+    "reason": "About 5k tokens; characters track tokens, lines don't. Our largest skill below it was writing-for-agents at 10.9k. Over it fails for skills/ and warns for vendor/ (decision 0016).",
+    "pins": {}
+  },
+  "memory_index": {
+    "cap": 1500,
+    "unit": "characters of each ~/.claude/projects/*/memory/MEMORY.md",
+    "set": "2026-11-27",
+    "reason": "About 20 lines of facts about the user. The index loads into the lead and every worker in its project. Over it warns, since the files live on this Mac, not in the repo (decision 0016)."
+  },
+  "entry_file": {
+    "cap": 2500,
+    "unit": "characters of CLAUDE.md",
+    "set": "2026-11-27",
+    "reason": "The entry file loads into the lead and every worker: its header, three laws, the Where to go table and two reply lines fit in about 1k tokens (it was 7,947 characters). Over it fails; 10% or more under it warns, so the gardener proposes the lower cap (decision 0025)."
+  },
+  "start_cost": {
+    "about": "Each agent's start cost: the tokens of its first turn (input, cache creation and cache read) in Claude Code's session record, with a one-line brief. Set from three runs: the lowest reading, rounded up to the next 1,000, never above 65,000 for the lead or 30,000 for a worker. The gardener reads each agent's start cost weekly, less its brief (decision 0027).",
+    "lead": {
+      "cap": 64000,
+      "unit": "tokens",
+      "set": "2026-12-01",
+      "reason": "The lowest of three fresh lead sessions in ~/Projects/example project on 2026-12-01 (63286), rounded up to the next 1,000; target 65,000. The lead opened them, so each reading is its measured count less 691: the gap to 09908065, a lead the user opened there at 11:10 that day (63,312), identical in every part but the ones that depend on who opens a session (decision 0027).",
+      "readings": [
+        {
+          "date": "2026-12-01",
+          "tokens": 63315,
+          "measured": 64006,
+          "session": "1632209c"
+        },
+        {
+          "date": "2026-12-01",
+          "tokens": 63286,
+          "measured": 63977,
+          "session": "5c7e3b5b"
+        },
+        {
+          "date": "2026-12-01",
+          "tokens": 63335,
+          "measured": 64026,
+          "session": "7c9ebb2d"
+        }
+      ]
+    },
+    "blind-reader": {
+      "cap": 6000,
+      "unit": "tokens",
+      "set": "2026-12-01",
+      "reason": "The lowest of three runs on 2026-12-01 with a 99-character brief (5191), rounded up to the next 1,000; target 30,000 (decision 0027).",
+      "readings": [
+        {
+          "date": "2026-12-01",
+          "tokens": 5191
+        },
+        {
+          "date": "2026-12-01",
+          "tokens": 5191
+        },
+        {
+          "date": "2026-12-01",
+          "tokens": 5191
+        }
+      ]
+    },
+    "concept-maker": {
+      "cap": 9000,
+      "unit": "tokens",
+      "set": "2026-12-01",
+      "reason": "The lowest of three runs on 2026-12-01 with a 99-character brief (8027), rounded up to the next 1,000; target 30,000 (decision 0027).",
+      "readings": [
+        {
+          "date": "2026-12-01",
+          "tokens": 8027
+        },
+        {
+          "date": "2026-12-01",
+          "tokens": 8027
+        },
+        {
+          "date": "2026-12-01",
+          "tokens": 8027
+        }
+      ]
+    },
+    "designer": {
+      "cap": 10000,
+      "unit": "tokens",
+      "set": "2026-12-01",
+      "reason": "The lowest of three runs on 2026-12-01 with a 99-character brief (9946), rounded up to the next 1,000; target 30,000 (decision 0027).",
+      "readings": [
+        {
+          "date": "2026-12-01",
+          "tokens": 9946
+        },
+        {
+          "date": "2026-12-01",
+          "tokens": 9946
+        },
+        {
+          "date": "2026-12-01",
+          "tokens": 9946
+        }
+      ]
+    },
+    "editor": {
+      "cap": 12000,
+      "unit": "tokens",
+      "set": "2026-12-01",
+      "reason": "The lowest of three runs on 2026-12-01 with a 99-character brief (11470), rounded up to the next 1,000; target 30,000 (decision 0027).",
+      "readings": [
+        {
+          "date": "2026-12-01",
+          "tokens": 11470
+        },
+        {
+          "date": "2026-12-01",
+          "tokens": 11470
+        },
+        {
+          "date": "2026-12-01",
+          "tokens": 11470
+        }
+      ]
+    },
+    "gardener": {
+      "cap": 9000,
+      "unit": "tokens",
+      "set": "2026-12-01",
+      "reason": "The lowest of three runs on 2026-12-01 with a 99-character brief (8297), rounded up to the next 1,000; target 30,000 (decision 0027).",
+      "readings": [
+        {
+          "date": "2026-12-01",
+          "tokens": 8297
+        },
+        {
+          "date": "2026-12-01",
+          "tokens": 8297
+        },
+        {
+          "date": "2026-12-01",
+          "tokens": 8297
+        }
+      ]
+    },
+    "helper": {
+      "cap": 18000,
+      "unit": "tokens",
+      "set": "2026-12-07",
+      "reason": "Three runs on 2026-12-07 with the 99-character brief measured 16753 each, in ~/creative-harness, which has no project memory; a project's 641 characters of it add about 410 tokens (the 2026-12-01 runs, part by part), so 17163, rounded up to the next 1,000. Up from 17000: tool schemas +770 characters and app blocks +78 since 2026-12-01. Raised on the user's yes (garden 2026-12-07, G8); target 30,000 (decision 0027).",
+      "readings": [
+        {
+          "date": "2026-12-07",
+          "tokens": 17163
+        },
+        {
+          "date": "2026-12-07",
+          "tokens": 17163
+        },
+        {
+          "date": "2026-12-07",
+          "tokens": 17163
+        }
+      ]
+    },
+    "researcher": {
+      "cap": 9000,
+      "unit": "tokens",
+      "set": "2026-12-01",
+      "reason": "The lowest of three runs on 2026-12-01 with a 99-character brief (8231), rounded up to the next 1,000; target 30,000 (decision 0027).",
+      "readings": [
+        {
+          "date": "2026-12-01",
+          "tokens": 8231
+        },
+        {
+          "date": "2026-12-01",
+          "tokens": 8231
+        },
+        {
+          "date": "2026-12-01",
+          "tokens": 8231
+        }
+      ]
+    },
+    "reviewer-brief": {
+      "cap": 7000,
+      "unit": "tokens",
+      "set": "2026-12-01",
+      "reason": "The lowest of three runs on 2026-12-01 with a 99-character brief (6321), rounded up to the next 1,000; target 30,000 (decision 0027).",
+      "readings": [
+        {
+          "date": "2026-12-01",
+          "tokens": 6321
+        },
+        {
+          "date": "2026-12-01",
+          "tokens": 6321
+        },
+        {
+          "date": "2026-12-01",
+          "tokens": 6321
+        }
+      ]
+    },
+    "reviewer-rules": {
+      "cap": 7000,
+      "unit": "tokens",
+      "set": "2026-12-01",
+      "reason": "The lowest of three runs on 2026-12-01 with a 99-character brief (6778), rounded up to the next 1,000; target 30,000 (decision 0027).",
+      "readings": [
+        {
+          "date": "2026-12-01",
+          "tokens": 6778
+        },
+        {
+          "date": "2026-12-01",
+          "tokens": 6778
+        },
+        {
+          "date": "2026-12-01",
+          "tokens": 6778
+        }
+      ]
+    },
+    "shot-maker": {
+      "cap": 13000,
+      "unit": "tokens",
+      "set": "2026-12-07",
+      "reason": "Three runs on 2026-12-07 with the 99-character brief measured 11794 each, in ~/creative-harness, which has no project memory; a project's 641 characters of it add about 410 tokens (the 2026-12-01 runs, part by part), so 12204, rounded up to the next 1,000. Up from 12000: tool schemas +282 characters and app blocks +73 since 2026-12-01. Raised on the user's yes (garden 2026-12-07, G8); target 30,000 (decision 0027).",
+      "readings": [
+        {
+          "date": "2026-12-07",
+          "tokens": 12204
+        },
+        {
+          "date": "2026-12-07",
+          "tokens": 12204
+        },
+        {
+          "date": "2026-12-07",
+          "tokens": 12204
+        }
+      ]
+    }
+  }
+}

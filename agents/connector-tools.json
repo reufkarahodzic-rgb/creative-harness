@@ -1,0 +1,211 @@
+{
+  "about": "Each worker's connector and local-server tools, by short name; '*' is every tool of that server, written out by name; 'whole' is the server as one entry (mcp__<id>, mcp__Paper), only where the worker is meant to have every tool the server has or adds (decision 0033). settings/connectors.py write turns them into the agent file's tools: line (id form) or disallowedTools: line (both forms), with the ids in settings/connectors.json (decisions 0009, 0032). Other tools stay as written in the agent file.",
+  "workers": {
+    "shot-maker": {
+      "tools": {
+        "Magnific": [
+          "images_generate",
+          "video_generate",
+          "video_modify",
+          "audio_tts",
+          "audio_music_generate",
+          "audio_sfx_generate",
+          "images_upscale",
+          "video_upscale",
+          "images_remove_background",
+          "images_expand",
+          "images_variations",
+          "images_retouch",
+          "images_depth_map",
+          "images_segment",
+          "creations_wait",
+          "creations_get",
+          "creations_read",
+          "creations_search",
+          "creations_lineage",
+          "creations_request_upload",
+          "creations_finalize_upload",
+          "creations_upload_image",
+          "creations_upload_file",
+          "creations_register_download",
+          "creation_status",
+          "video_view_frames",
+          "video_metadata",
+          "image_metadata",
+          "simulate_cost",
+          "account_balance",
+          "images_models_list",
+          "images_models_show",
+          "images_models_settings",
+          "video_models_list",
+          "video_models_show",
+          "retouch_models_list",
+          "audio_voices_list",
+          "magnific_start"
+        ],
+        "Higgsfield": [
+          "generate_image",
+          "generate_video",
+          "generate_audio",
+          "estimate_image_cost",
+          "estimate_video_cost",
+          "estimate_audio_cost",
+          "jobs_wait",
+          "job_display",
+          "media_upload",
+          "media_confirm",
+          "media_import_url",
+          "models_explore",
+          "show_generations",
+          "balance",
+          "transactions",
+          "upscale_image",
+          "upscale_video",
+          "remove_background",
+          "outpaint_image"
+        ],
+        "ElevenLabs": [
+          "creative_generate_speech",
+          "creative_list_voices",
+          "creative_design_voice",
+          "creative_get_voice_design_previews",
+          "creative_save_designed_voice",
+          "creative_create_flow",
+          "creative_get_flow",
+          "creative_add_flow_node",
+          "creative_add_flow_asset_node",
+          "creative_connect_flow_nodes",
+          "creative_update_flow_nodes",
+          "creative_update_node",
+          "creative_get_flow_node",
+          "creative_get_flow_node_types",
+          "creative_run_flow_nodes",
+          "creative_get_flow_run_status",
+          "creative_show_flow_results",
+          "creative_generate_in_flow",
+          "creative_get_generations",
+          "creative_get_model_guide",
+          "creative_get_model_schema",
+          "creative_transcribe_audio",
+          "creative_upload_flow_reference",
+          "creative_attach_reference_file"
+        ]
+      }
+    },
+    "researcher": {
+      "tools": {
+        "Magnific": [
+          "video_models_list",
+          "video_models_show",
+          "images_models_list",
+          "images_models_show",
+          "simulate_cost"
+        ],
+        "Higgsfield": [
+          "models_explore",
+          "estimate_video_cost",
+          "estimate_image_cost",
+          "estimate_audio_cost"
+        ]
+      }
+    },
+    "designer": {
+      "tools": {
+        "Figma": [
+          "create_session",
+          "whoami",
+          "get_figma_skill",
+          "get_metadata",
+          "get_screenshot",
+          "get_design_context",
+          "get_variable_defs",
+          "get_libraries",
+          "search_design_system",
+          "get_comments",
+          "use_figma",
+          "download_assets",
+          "upload_assets",
+          "create_new_file"
+        ],
+        "Paper": "whole",
+        "Figma desktop": [
+          "get_design_context",
+          "get_metadata",
+          "get_screenshot",
+          "get_variable_defs"
+        ]
+      }
+    },
+    "helper": {
+      "tools": {
+        "cloud drive": [
+          "search",
+          "list_folder",
+          "get_file_metadata",
+          "get_file_content",
+          "get_file_content_metadata",
+          "download_link",
+          "get_shared_link_metadata",
+          "list_shared_links",
+          "check_job_status",
+          "run_file_content_extraction"
+        ],
+        "Google Drive": [
+          "search_files",
+          "get_file_metadata",
+          "read_file_content",
+          "download_file_content",
+          "list_recent_files"
+        ],
+        "Notion": [
+          "notion-search",
+          "notion-fetch",
+          "notion-get-comments",
+          "notion-download-attachment",
+          "notion-get-file-download-urls"
+        ],
+        "Influee": [
+          "get_viewer",
+          "list_workspaces",
+          "list_brands",
+          "list_campaigns",
+          "get_campaign",
+          "list_collaborations",
+          "get_collaboration",
+          "list_delivered_content",
+          "get_delivered_content",
+          "list_tasks",
+          "get_creator",
+          "get_creator_portfolio"
+        ],
+        "Claude Docs": [
+          "read",
+          "query",
+          "export",
+          "guide",
+          "create",
+          "update",
+          "batch"
+        ]
+      }
+    },
+    "lead": {
+      "disallowedTools": {
+        "Magnific": "*",
+        "Higgsfield": "*",
+        "ElevenLabs": "*",
+        "cloud drive": "*",
+        "Google Drive": "*",
+        "Notion": "*",
+        "Claude Docs": "*",
+        "Influee": "*",
+        "Figma": "*",
+        "Netlify": "*",
+        "Epidemic Sound": "*",
+        "Klaviyo": "*",
+        "Paper": "*",
+        "Figma desktop": "*"
+      }
+    }
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "agent": "lead",
+  "skillListingBudgetFraction": 0.005,
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "autoCompactWindow": "auto"
+    },
+    "claude-fable-5-2": {
+      "autoCompactWindow": "auto"
+    },
+    "claude-sonnet-5-5": {
+      "autoCompactWindow": "auto"
+    },
+    "claude-haiku-5-5": {
+      "autoCompactWindow": "auto"
+    },
+    "claude-fable-5-1": {
+      "autoCompactWindow": "auto"
+    },
+    "claude-sonnet-5": {
+      "autoCompactWindow": "auto"
+    },
+    "claude-opus-5": {
+      "autoCompactWindow": "auto"
+    },
+    "claude-fable-5": {
+      "autoCompactWindow": "auto"
+    },
+    "claude-opus-4-8": {
+      "autoCompactWindow": "auto"
+    },
+    "claude-opus-4-7": {
+      "autoCompactWindow": "auto"
+    }
+  },
+  "effortLevel": "high",
+  "permissions": {
+    "allow": [
+      "Bash(ffmpeg *)",
+      "Bash(ffprobe *)",
+      "Bash(say *)",
+      "Bash(python3 ~/.claude/skills/qc/scripts/qc.py *)",
+      "Bash(python3 ~/.claude/skills/qc/scripts/qc.py *)",
+      "Bash(~/.cache/watch/whisperx-venv/bin/python ~/.claude/skills/creative-review/scripts/transcribe.py *)",
+      "Bash(~/.cache/watch/whisperx-venv/bin/python ~/.claude/skills/creative-review/scripts/transcribe.py *)",
+      "Bash(npx hyperframes render *)",
+      "Bash(npx hyperframes check *)",
+      "Bash(npx hyperframes snapshot *)",
+      "Bash(npx remotion render *)",
+      "Bash(npx remotion still *)",
+      "Bash(python3 ~/.claude/skills/models/scripts/vidlab.py *)",
+      "Bash(python3 ~/.claude/skills/models/scripts/vidlab.py *)",
+      "Bash(python3 ~/.claude/hooks/budget.py propose *)",
+      "Bash(python3 ~/.claude/hooks/budget.py status)",
+      "Bash(python3 ~/.claude/hooks/budget.py status *)",
+      "Bash(python3 ~/.claude/hooks/budget.py close *)",
+      "Edit(**/jobs/**)",
+      "Read(~/.claude/skills/**)",
+      "Read(~/.claude/agents/**)",
+      "Read(~/.claude/hooks/**)",
+      "Read(~/creative-harness/**)",
+      "mcp__ph-id-12__*",
+      "mcp__claude_ai_Magnific__*",
+      "mcp__ph-id-07__*",
+      "mcp__claude_ai_Higgsfield__*",
+      "mcp__ph-id-28__creative_*",
+      "mcp__claude_ai_ElevenLabs__creative_*",
+      "mcp__ph-id-21__creative_*"
+    ],
+    "ask": [
+      "Bash(*budget.py approve*)",
+      "Bash(*budget.py add*)",
+      "Edit(**/jobs/*/budget.json)",
+      "Edit(**/jobs/*/spend.jsonl)",
+      "Edit(~/creative-harness/hooks/**)",
+      "Edit(~/.claude/hooks/**)",
+      "Bash(*harness.py approve*)"
+    ],
+    "deny": [
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * --force*)",
+      "Bash(git push * -f*)",
+      "Agent(general-purpose)",
+      "Agent(Explore)",
+      "Agent(Plan)",
+      "Agent(lead)",
+      "Agent(claude)",
+      "ArtifactComments",
+      "ArtifactData",
+      "mcp__Claude_Code_iOS_Simulator",
+      "mcp__visualize"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^mcp__.*$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 \"$HOME/.claude/hooks/budget-gate.py\"",
+            "onFailure": "block"
+          }
+        ]
+      },
+      {
+        "matcher": "^mcp__.*$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 \"$HOME/.claude/hooks/influee-guard.py\"",
+            "onFailure": "block"
+          }
+        ]
+      },
+      {
+        "matcher": "^Bash$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 \"$HOME/.claude/hooks/paid-api-guard.py\""
+          }
+        ]
+      },
+      {
+        "matcher": "^(Edit|Write|MultiEdit|NotebookEdit|Bash)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 \"$HOME/.claude/hooks/harness-guard.py\""
+          }
+        ]
+      },
+      {
+        "matcher": "^(Agent|Task|Edit|Write|MultiEdit|NotebookEdit|Bash)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 \"$HOME/.claude/hooks/grill-check.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 \"$HOME/.claude/hooks/flow-reminder.py\""
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 \"$HOME/.claude/hooks/compaction.py\""
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 \"$HOME/.claude/hooks/compaction.py\""
+          }
+        ]
+      },
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 \"$HOME/.claude/hooks/sync.py\"",
+            "timeout": 20
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 \"$HOME/.claude/hooks/brand.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 \"$HOME/.claude/hooks/qc-gate.py\""
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 \"$HOME/.claude/hooks/brand.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 \"$HOME/.claude/hooks/qc-gate.py\""
+          }
+        ]
+      }
+    ]
+  },
+  "skillOverrides": {
+    "hyperframes-cli": "name-only",
+    "hyperframes-registry": "name-only",
+    "media-use": "name-only",
+    "remotion-best-practices": "name-only",
+    "apple-design-skill": "name-only"
+  },
+  "enabledPlugins": {
+    "sales@synced": false,
+    "cowork-plugin-management@synced": false,
+    "sales@inline": false,
+    "cowork-plugin-management@inline": false,
+    "google-ads-ad-copy-performance@inline": false,
+    "google-ads-auction-insights@inline": false,
+    "google-ads-audience-analysis@inline": false,
+    "google-ads-bid-strategy-analysis@inline": false,
+    "google-ads-budget-allocation-optimizer@inline": false,
+    "google-ads-client-report@inline": false,
+    "google-ads-competitor-ad-research@inline": false,
+    "google-ads-cpa-spike-diagnosis@inline": false,
+    "google-ads-device-performance@inline": false,
+    "google-ads-full-audit@inline": false,
+    "google-ads-geo-performance@inline": false,
+    "google-ads-keyword-performance@inline": false,
+    "google-ads-monthly-executive-summary@inline": false,
+    "google-ads-negative-keyword-discovery@inline": false,
+    "google-ads-next-test-recommender@inline": false,
+    "google-ads-quality-score-audit@inline": false,
+    "google-ads-search-term-mining@inline": false,
+    "google-ads-shopping-audit@inline": false,
+    "google-ads-shopping-feed-optimizer@inline": false,
+    "google-ads-wasted-spend-finder@inline": false,
+    "google-ads-weekly-report@inline": false
+  }
+}
